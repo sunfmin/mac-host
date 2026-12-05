@@ -36,6 +36,7 @@ skill 和脚本假定机器已经由管理员配好以下几点，它们自己�
 - `~/.zshenv` 里 `export DEV_PORT_BASE=<数字>`：本人的端口段起点，每人 100 个，互不重叠。`mihomo.sh` 用最后两个（`+98` 代理，`+99` 控制接口），常驻的 Orca 服务端用 `+97`。`ssh-back.sh` 的隧道用 `+96`。
 - 用 `orca-server.sh` 的，还要：
   - Tailscale ACL 让本人的设备连得到这台机器上本人的 `$DEV_PORT_BASE+97`。
+  - 开机后有东西把本人 `~/Library/LaunchAgents/orca-studio.*.plist`（标了 `LimitLoadToSessionType=Background` 的，`mihomo.sh` 的也算）bootstrap 进 `user/<UID>`：launchd 开机不会自己加载后台域的 LaunchAgent，SSH 登录也不会。没有的话，机器一重启，服务端就停到本人再执行一次脚本为止（2026-12-04 mac-studio 断电重启后实测）。plist 在不在就是本人要不要这个服务（`--off` 删 plist），加载的一方只加载已有的。
   - 应用防火墙自动放行有开发者签名的程序（`socketfilterfw --setallowsigned on --setallowsignedapp on`）：监听端口的是 Orca 自带的 node，有签名。
   - <a id="app-management"></a>`/bin/bash` 有「App 管理」权限：系统设置 → 隐私与安全性 → App 管理，点「+」，按 ⌘⇧G 输入 `/bin/bash`，打开开关。每天的升级任务是 launchd 起的 `/bin/bash`，没有这个权限时 macOS 不让它去掉新版 Orca.app 的 quarantine（`xattr: [Errno 1] Operation not permitted`），新版一启动就弹「允许打开」，所有调 `orca` 的进程都卡在那里，直到有人点。这一项只能在桌面上点（屏幕共享也行），或由 MDM 推 PPPC 描述文件，命令行和 sudo 都改不了。2026-11-28 在 mac-studio 实测：加之前 11-27、11-28 两天的升级都报 `Operation not permitted`，加之后同样从 launchd 起的 `/bin/bash` 去掉了。
   - 想在 Orca 起的终端里用钥匙串（例如 mytokens）的，这台机器开机后要有人登录过一次桌面（屏幕共享也行），同 SSH 里一样。
