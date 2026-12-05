@@ -33,7 +33,7 @@ skill 和脚本假定机器已经由管理员配好以下几点，它们自己�
   export PATH="$PATH:$HOME/.pixi/bin"   # brew 要从源码编的命令行软件走 pixi（见 SKILL.md）
   ```
 - 装了 Xcode Command Line Tools。
-- `~/.zshenv` 里 `export DEV_PORT_BASE=<数字>`：本人的端口段起点，每人 100 个，互不重叠。`mihomo.sh` 用最后两个（`+98` 代理，`+99` 控制接口），常驻的 Orca 服务端用 `+97`。`ssh-back.sh` 的隧道用 `+96`。
+- `~/.zshenv` 里 `export DEV_PORT_BASE=<数字>`：本人的端口段起点，每人 100 个，互不重叠。`mihomo.sh` 用最后两个（`+98` 代理，`+99` 控制接口），常驻的 Orca 服务端用 `+97`。`ssh-back.sh` 的隧道用 `+96`。lightbox（sunfmin/lightbox，看 agent 生成的截图、给反馈）的常驻服务用 `+95`，只听本机，由 Orca 内置浏览器打开。
 - 用 `orca-server.sh` 的，还要：
   - Tailscale ACL 让本人的设备连得到这台机器上本人的 `$DEV_PORT_BASE+97`。
   - 开机后有东西把本人 `~/Library/LaunchAgents/orca-studio.*.plist`（标了 `LimitLoadToSessionType=Background` 的，`mihomo.sh` 的也算）bootstrap 进 `user/<UID>`：launchd 开机不会自己加载后台域的 LaunchAgent，SSH 登录也不会。没有的话，机器一重启，服务端就停到本人再执行一次脚本为止（2026-12-04 mac-studio 断电重启后实测）。plist 在不在就是本人要不要这个服务（`--off` 删 plist），加载的一方只加载已有的。
