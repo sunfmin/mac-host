@@ -16,7 +16,7 @@
 #
 # 参数（都可以不填）：
 #   <包名>          命令行软件，例如 jq
-#   cask:<包名>     图形界面应用，装进 ~/Applications，例如 cask:stablyai/orca/orca
+#   cask:<包名>     图形界面应用，装进 ~/Applications，例如 cask:visual-studio-code
 #   --upgrade       把已装的软件全部升级
 set -Eeuo pipefail
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin"
